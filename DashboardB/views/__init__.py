@@ -1,0 +1,1 @@
+"""DashboardB page render functions."""

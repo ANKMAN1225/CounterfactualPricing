@@ -1,0 +1,21 @@
+# Counterfactual Pricing — Cursor/Copilot Rules
+# For full context, read claude.md in the project root.
+
+# Project: Causal pricing engine using Walmart M5 data + DoubleML
+# Status: Phases 0-3 complete. Next: Phase 4 (Instrument Validation)
+
+# CRITICAL RULES:
+# - NEVER modify data/raw/ files
+# - NEVER generate or use synthetic/fake data — only real M5 data
+# - All outputs go to data/processed/
+# - Scripts go in data_processing/ (run from project root)
+# - Main modeling table: data/processed/weekly_panel_features.csv (8.35M rows, 23 cols)
+# - Treatment variable: sell_price | Outcome variable: weekly_sales
+# - Weekly granularity (product × store × week)
+# - Use chunked processing for large files (>100MB)
+# - Each phase produces a JSON report
+
+# Tech stack: Python 3.10+, pandas, numpy, matplotlib, doubleml, lightgbm, cvxpy, streamlit
+# Virtual env: .venv (activate with .venv\Scripts\Activate.ps1 on Windows)
+
+# For Phase 4+: read `data/processed/phase3_features/weekly_panel_features.csv` | **Main modeling table** for all future work |in data_processing/preprocess_data.py
