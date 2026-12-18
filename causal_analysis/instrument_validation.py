@@ -15,12 +15,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 import pandas as pd
 
-import matplotlib
 matplotlib.use("Agg")  # headless backend — no GUI window needed
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
 # --- paths ---
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -235,10 +235,10 @@ def check_overlap(panel: pd.DataFrame) -> dict:
             overlap_ok = False
 
         results[col] = {
-            f"{col}=0_count": int(len(group_0)),
+            f"{col}=0_count": len(group_0),
             f"{col}=0_mean_price": mean_0,
             f"{col}=0_std_price": std_0,
-            f"{col}=1_count": int(len(group_1)),
+            f"{col}=1_count": len(group_1),
             f"{col}=1_mean_price": mean_1,
             f"{col}=1_std_price": std_1,
             "overlap_ok": overlap_ok,
@@ -250,10 +250,10 @@ def check_overlap(panel: pd.DataFrame) -> dict:
     h2 = priced_m.loc[priced_m["month"] > 6, "sell_price"]
 
     results["season_half"] = {
-        "h1_count": int(len(h1)),
+        "h1_count": len(h1),
         "h1_mean_price": round(float(h1.mean()), 4) if len(h1) > 0 else None,
         "h1_std_price": round(float(h1.std()), 4) if len(h1) > 0 else None,
-        "h2_count": int(len(h2)),
+        "h2_count": len(h2),
         "h2_mean_price": round(float(h2.mean()), 4) if len(h2) > 0 else None,
         "h2_std_price": round(float(h2.std()), 4) if len(h2) > 0 else None,
         "overlap_ok": bool(
@@ -325,7 +325,7 @@ def compute_first_stage_r_squared(panel: pd.DataFrame) -> dict:
     if len(subset) < 100:
         return {
             "r_squared": None,
-            "n_rows_used": int(len(subset)),
+            "n_rows_used": len(subset),
             "note": "Too few complete rows for regression",
         }
 
@@ -346,13 +346,13 @@ def compute_first_stage_r_squared(panel: pd.DataFrame) -> dict:
     except np.linalg.LinAlgError:
         return {
             "r_squared": None,
-            "n_rows_used": int(len(subset)),
+            "n_rows_used": len(subset),
             "note": "Least-squares solver failed (singular matrix)",
         }
 
     return {
         "r_squared": round(r_squared, 6),
-        "n_rows_used": int(len(subset)),
+        "n_rows_used": len(subset),
         "features_used": available_cols,
     }
 
@@ -522,7 +522,7 @@ def build_report(
             f"data/processed/phase4_validation/{OUTPUT_REPORT}",
             f"data/processed/phase4_validation/{OUTPUT_USABLE}",
         ],
-        "total_rows_in_panel": int(len(panel)),
+        "total_rows_in_panel": len(panel),
         "rows_with_price": int(panel["sell_price"].notna().sum()),
         "rows_without_price": int(panel["sell_price"].isna().sum()),
         "total_product_stores": total,

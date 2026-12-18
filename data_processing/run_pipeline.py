@@ -47,9 +47,9 @@ PHASES = {
 
 def run_phase_script(phase_id: str, desc: str, script_path: Path, dry_run: bool = False) -> dict:
     """Executes a single phase python script via subprocess."""
-    logger.info(f"\n==================================================")
+    logger.info("\n==================================================")
     logger.info(f"Starting {desc} ({script_path.name})")
-    logger.info(f"==================================================")
+    logger.info("==================================================")
 
     if not script_path.exists():
         logger.error(f"Script not found at: {script_path}")
@@ -73,7 +73,7 @@ def run_phase_script(phase_id: str, desc: str, script_path: Path, dry_run: bool 
     start_time = time.time()
     try:
         cmd = [sys.executable, str(script_path)]
-        result = subprocess.run(cmd, cwd=PROJECT_ROOT, check=True, text=True, capture_output=False)
+        subprocess.run(cmd, cwd=PROJECT_ROOT, check=True, text=True, capture_output=False)
         duration = round(time.time() - start_time, 2)
         logger.info(f"✅ {desc} completed successfully in {duration}s")
         return {
@@ -117,7 +117,7 @@ def main():
     phases_to_run = list(PHASES.keys()) if args.phase == "all" else [args.phase]
     phase_results = []
 
-    logger.info(f"Starting Counterfactual Pricing MLOps Pipeline Orchestrator...")
+    logger.info("Starting Counterfactual Pricing MLOps Pipeline Orchestrator...")
     logger.info(f"Target phase(s): {phases_to_run}")
 
     all_passed = True
@@ -147,10 +147,10 @@ def main():
     with open(OUTPUT_REPORT, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
-    logger.info(f"\n==================================================")
+    logger.info("\n==================================================")
     logger.info(f"Pipeline finished in {total_duration}s. Overall status: {report['pipeline_run']['overall_status']}")
     logger.info(f"Report saved to: {OUTPUT_REPORT}")
-    logger.info(f"==================================================")
+    logger.info("==================================================")
 
 
 if __name__ == "__main__":

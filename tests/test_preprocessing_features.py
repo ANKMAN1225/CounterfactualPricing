@@ -2,9 +2,7 @@
 Unit Tests for Data Preprocessing & Feature Engineering (Phases 2 & 3).
 """
 
-import pytest
 import pandas as pd
-import numpy as np
 
 
 def test_feature_panel_columns_and_types(sample_feature_panel: pd.DataFrame):

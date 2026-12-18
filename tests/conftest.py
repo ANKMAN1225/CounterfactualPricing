@@ -6,9 +6,10 @@ for automated CI/CD and unit test execution without relying on synthetic data.
 """
 
 from pathlib import Path
-import pytest
-import pandas as pd
+
 import numpy as np
+import pandas as pd
+import pytest
 
 # Project root path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

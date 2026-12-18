@@ -2,9 +2,6 @@
 Unit Tests for Causal Engine, Counterfactual Simulation, and Price Optimization (Phases 5, 6, 7).
 """
 
-import pytest
-import pandas as pd
-import numpy as np
 from causal_analysis.price_optimization import optimize_price
 
 

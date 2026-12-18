@@ -22,7 +22,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -63,7 +63,7 @@ def check_elasticity_sanity(sku: pd.DataFrame, category: pd.DataFrame) -> dict:
     cat_ok = category[category["error"].isna()] if "error" in category.columns else category
 
     return {
-        "sku_sample_n": int(len(sku_coef)),
+        "sku_sample_n": len(sku_coef),
         "pct_negative_elasticity": round(negative_pct, 2),
         "pct_in_plausible_range": round(plausible_pct, 2),
         "plausible_range": [ELASTICITY_PLAUSIBLE_MIN, ELASTICITY_PLAUSIBLE_MAX],
@@ -162,7 +162,7 @@ def run_holdout_backtest(
     ) if mask.any() else None
 
     return {
-        "n_predictions": int(len(preds_arr)),
+        "n_predictions": len(preds_arr),
         "mae": round(mae, 4),
         "rmse": round(rmse, 4),
         "mape_pct": round(mape, 2) if mape is not None else None,
@@ -178,7 +178,7 @@ def evaluate_recommendations(recommendations: pd.DataFrame) -> dict:
     meets_margin = recommendations["recommended_price"] >= recommendations["min_margin_price"]
 
     return {
-        "n_recommendations": int(len(recommendations)),
+        "n_recommendations": len(recommendations),
         "within_price_bounds_pct": round(100 * within_bounds.mean(), 2),
         "meets_min_margin_pct": round(100 * meets_margin.mean(), 2),
         "total_expected_profit_lift": round(recommendations["expected_profit_lift"].sum(), 2),

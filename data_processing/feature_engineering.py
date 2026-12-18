@@ -158,7 +158,7 @@ def build_report(panel: pd.DataFrame) -> dict:
         "phase": "3_feature_engineering",
         "input_file": f"data/processed/phase2_preprocessing/{INPUT_PANEL}",
         "output_file": f"data/processed/phase3_features/{OUTPUT_PANEL}",
-        "rows": int(len(panel)),
+        "rows": len(panel),
         "columns": list(panel.columns),
         "new_feature_columns": feature_cols,
         "missing_rate_by_feature": missing,

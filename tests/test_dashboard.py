@@ -11,7 +11,6 @@ import pandas as pd
 
 from causal_analysis.price_optimization import optimize_price
 
-
 DASHBOARD_REQUIRED_REC_COLS = {
     "product_store_id",
     "item_id",

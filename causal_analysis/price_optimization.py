@@ -231,7 +231,7 @@ def summarize_report(recommendations: pd.DataFrame) -> dict:
             "max_price_change_pct": MAX_PRICE_CHANGE_PCT,
             "p_value_threshold": P_VALUE_THRESHOLD,
         },
-        "n_recommendations": int(len(recommendations)),
+        "n_recommendations": len(recommendations),
         "constraint_satisfaction": {
             "within_price_change_bounds_pct": round(100 * within_bounds.mean(), 2),
             "meets_min_margin_pct": round(100 * meets_margin.mean(), 2),

@@ -12,8 +12,8 @@ Run from project root:
 
 import json
 from pathlib import Path
+
 import pandas as pd
-import numpy as np
 
 # --- Paths ---
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

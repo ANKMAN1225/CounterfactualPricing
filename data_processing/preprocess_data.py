@@ -199,7 +199,7 @@ def build_report(panel: pd.DataFrame) -> dict:
             f"data/raw/{PRICES_FILE}",
         ],
         "output_file": f"data/processed/{OUTPUT_PANEL}",
-        "rows": int(len(panel)),
+        "rows": len(panel),
         "columns": list(panel.columns),
         "unique_products": int(panel["item_id"].nunique()),
         "unique_stores": int(panel["store_id"].nunique()),

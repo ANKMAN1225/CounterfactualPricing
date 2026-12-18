@@ -8,8 +8,8 @@ Run: streamlit run dashboard/app.py
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -263,7 +263,7 @@ def live_optimize_row(row: pd.Series, max_pct: float, min_mgn: float, obj: str) 
             assumed_margin=min_mgn / 100.0,
             objective="revenue" if "revenue" in obj.lower() else "profit",
         )
-    except Exception:
+    except (ValueError, KeyError, TypeError, RuntimeError):
         return {}
 
 # ---------------------------------------------------------------------------
@@ -274,29 +274,29 @@ GREEN   = "#276749"
 RED     = "#9b2c2c"
 NEUTRAL = "#718096"
 
-CHART_BASE = dict(
-    paper_bgcolor="#f7f7f5",
-    plot_bgcolor="#f7f7f5",
-    font=dict(family="Inter, -apple-system, sans-serif", color="#4a5568", size=11),
-    margin=dict(l=30, r=30, t=36, b=36),
-    xaxis=dict(
-        gridcolor="#e2e8f0",
-        linecolor="#d9d9d3",
-        showgrid=True,
-        zeroline=False,
-        fixedrange=True,  # Crucial: disables accidental drag/zoom that scrambles values
-    ),
-    yaxis=dict(
-        gridcolor="#e2e8f0",
-        linecolor="#d9d9d3",
-        showgrid=True,
-        zeroline=False,
-        fixedrange=True,  # Crucial: disables accidental drag/zoom that scrambles values
-    ),
-    legend=dict(bgcolor="rgba(247,247,245,0.9)", borderwidth=0),
-    hovermode="closest",  # Clean single-item tooltip; avoids giant overlapping stacks
-    dragmode=False,        # Completely disables dragbox zooming on mouse move
-)
+CHART_BASE = {
+    "paper_bgcolor": "#f7f7f5",
+    "plot_bgcolor": "#f7f7f5",
+    "font": {"family": "Inter, -apple-system, sans-serif", "color": "#4a5568", "size": 11},
+    "margin": {"l": 30, "r": 30, "t": 36, "b": 36},
+    "xaxis": {
+        "gridcolor": "#e2e8f0",
+        "linecolor": "#d9d9d3",
+        "showgrid": True,
+        "zeroline": False,
+        "fixedrange": True,  # Crucial: disables accidental drag/zoom that scrambles values
+    },
+    "yaxis": {
+        "gridcolor": "#e2e8f0",
+        "linecolor": "#d9d9d3",
+        "showgrid": True,
+        "zeroline": False,
+        "fixedrange": True,  # Crucial: disables accidental drag/zoom that scrambles values
+    },
+    "legend": {"bgcolor": "rgba(247,247,245,0.9)", "borderwidth": 0},
+    "hovermode": "closest",  # Clean single-item tooltip; avoids giant overlapping stacks
+    "dragmode": False,        # Completely disables dragbox zooming on mouse move
+}
 
 PLOT_CONFIG = {
     "displayModeBar": False,  # Hide technical toolbar so accidental clicks don't distort view
@@ -569,16 +569,16 @@ elif active == "Causal Elasticity":
                 x=cat_e["elasticity"],
                 y=cat_e["group"],
                 mode="markers",
-                marker=dict(size=12, color=NAVY),
-                error_x=dict(
-                    type="data",
-                    symmetric=False,
-                    array=err_plus,
-                    arrayminus=err_minus,
-                    color="#a0aec0",
-                    thickness=2.5,
-                    width=8,
-                ),
+                marker={"size": 12, "color": NAVY},
+                error_x={
+                    "type": "data",
+                    "symmetric": False,
+                    "array": err_plus,
+                    "arrayminus": err_minus,
+                    "color": "#a0aec0",
+                    "thickness": 2.5,
+                    "width": 8,
+                },
                 customdata=np.stack((ci_lo_vals, ci_hi_vals, cat_e["p_value"].fillna(0)), axis=-1),
                 hovertemplate="<b>%{y}</b><br>Elasticity (β): %{x:.4f}<br>95% CI: [%{customdata[0]:.4f}, %{customdata[1]:.4f}]<br>p-value: %{customdata[2]:.4f}<extra></extra>",
             ))
@@ -587,7 +587,7 @@ elif active == "Causal Elasticity":
                 x=cat_e["elasticity"],
                 y=cat_e["group"],
                 mode="markers",
-                marker=dict(size=12, color=NAVY),
+                marker={"size": 12, "color": NAVY},
                 customdata=cat_e["p_value"].fillna(0),
                 hovertemplate="<b>%{y}</b><br>Elasticity (β): %{x:.4f}<br>p-value: %{customdata:.4f}<extra></extra>",
             ))
@@ -605,7 +605,7 @@ elif active == "Causal Elasticity":
             x=dept_e["elasticity"],
             y=dept_e["group"],
             orientation="h",
-            marker=dict(color=bar_colors),
+            marker={"color": bar_colors},
             hovertemplate="<b>%{y}</b><br>Elasticity (β): %{x:.4f}<extra></extra>",
         ))
         fig2.add_vline(x=0, line_dash="dash", line_color="#a0aec0", line_width=1.5)
@@ -674,8 +674,8 @@ elif active == "Counterfactual Demand":
             y=cf_s["cf_sales"],
             mode="lines+markers",
             name="Predicted Demand (Units)",
-            line=dict(color=NAVY, width=2.5),
-            marker=dict(size=7, color=NAVY),
+            line={"color": NAVY, "width": 2.5},
+            marker={"size": 7, "color": NAVY},
             hovertemplate="<b>Demand Curve</b><br>Price: $%{x:.2f}<br>Predicted Demand: %{y:.1f} units<extra></extra>",
         ))
 
@@ -687,7 +687,7 @@ elif active == "Counterfactual Demand":
                 mode="lines",
                 name="Weekly Revenue ($)",
                 yaxis="y2",
-                line=dict(color="#718096", width=2, dash="dot"),
+                line={"color": "#718096", "width": 2, "dash": "dot"},
                 hovertemplate="<b>Revenue Curve</b><br>Price: $%{x:.2f}<br>Weekly Revenue: $%{y:.2f}<extra></extra>",
             ))
 
@@ -717,7 +717,7 @@ elif active == "Counterfactual Demand":
                 x=[rec_p],
                 y=[od],
                 mode="markers",
-                marker=dict(size=13, color=GREEN, symbol="diamond"),
+                marker={"size": 13, "color": GREEN, "symbol": "diamond"},
                 name="Recommended Point",
                 hovertemplate=f"<b>Recommended</b><br>Price: ${rec_p:.2f}<br>Expected Demand: {od:.1f} units<extra></extra>",
             ))
@@ -726,14 +726,14 @@ elif active == "Counterfactual Demand":
         layout_cf["xaxis"] = {**CHART_BASE["xaxis"], "title": "Price ($)"}
         layout_cf["yaxis"] = {**CHART_BASE["yaxis"], "title": "Predicted Weekly Sales (Units)"}
         if show_revenue:
-            layout_cf["yaxis2"] = dict(
-                title="Weekly Revenue ($)",
-                overlaying="y",
-                side="right",
-                showgrid=False,
-                linecolor="#d9d9d3",
-                fixedrange=True,  # Prevent secondary axis desynchronization
-            )
+            layout_cf["yaxis2"] = {
+                "title": "Weekly Revenue ($)",
+                "overlaying": "y",
+                "side": "right",
+                "showgrid": False,
+                "linecolor": "#d9d9d3",
+                "fixedrange": True,  # Prevent secondary axis desynchronization
+            }
         fig.update_layout(**layout_cf)
         st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG)
 
@@ -799,14 +799,14 @@ elif active == "Optimization & Validation":
             # Profit Curve
             fig.add_trace(go.Scatter(
                 x=prices, y=profits, mode="lines", name="Expected Profit ($/wk)",
-                line=dict(color=NAVY, width=2.5),
+                line={"color": NAVY, "width": 2.5},
                 hovertemplate="<b>Expected Profit</b><br>Price: $%{x:.2f}<br>Profit: $%{y:.2f}/wk<extra></extra>",
             ))
 
             # Revenue Curve
             fig.add_trace(go.Scatter(
                 x=prices, y=revenues, mode="lines", name="Expected Revenue ($/wk)", yaxis="y2",
-                line=dict(color="#718096", width=1.5, dash="dot"),
+                line={"color": "#718096", "width": 1.5, "dash": "dot"},
                 hovertemplate="<b>Expected Revenue</b><br>Price: $%{x:.2f}<br>Revenue: $%{y:.2f}/wk<extra></extra>",
             ))
 
@@ -829,7 +829,7 @@ elif active == "Optimization & Validation":
             opt_profit = (rec_p - cost) * max(0.0, base_q + float(bv) * (rec_p - cur_p))
             fig.add_trace(go.Scatter(
                 x=[rec_p], y=[opt_profit], mode="markers",
-                marker=dict(size=12, color=GREEN, symbol="diamond"),
+                marker={"size": 12, "color": GREEN, "symbol": "diamond"},
                 name="Optimal Price Point",
                 hovertemplate=f"<b>Optimal Price</b><br>Price: ${rec_p:.2f}<br>Profit: ${opt_profit:.2f}/wk<extra></extra>",
             ))
@@ -837,14 +837,14 @@ elif active == "Optimization & Validation":
             layout_opt = {**CHART_BASE, "height": 310, "title_text": "Weekly Profit & Revenue vs Price"}
             layout_opt["xaxis"] = {**CHART_BASE["xaxis"], "title": "Price ($)"}
             layout_opt["yaxis"] = {**CHART_BASE["yaxis"], "title": "Expected Profit ($/wk)"}
-            layout_opt["yaxis2"] = dict(
-                title="Revenue ($/wk)",
-                overlaying="y",
-                side="right",
-                showgrid=False,
-                linecolor="#d9d9d3",
-                fixedrange=True,
-            )
+            layout_opt["yaxis2"] = {
+                "title": "Revenue ($/wk)",
+                "overlaying": "y",
+                "side": "right",
+                "showgrid": False,
+                "linecolor": "#d9d9d3",
+                "fixedrange": True,
+            }
             fig.update_layout(**layout_opt)
             st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG)
 
@@ -893,7 +893,7 @@ subject to  |P − P₀| / P₀ ≤ δ      (price boundary constraint)
             y=[mae, rmse],
             text=[f"{mae:.2f}", f"{rmse:.2f}"],
             textposition="auto",
-            marker=dict(color=[NAVY, "#4a5568"]),
+            marker={"color": [NAVY, "#4a5568"]},
             hovertemplate="<b>%{x}</b><br>Error: %{y:.2f} units<extra></extra>",
         ))
         layout_val = {**CHART_BASE, "height": 190, "title_text": "Holdout Prediction Error (Units)"}

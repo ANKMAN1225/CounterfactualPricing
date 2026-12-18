@@ -11,17 +11,17 @@ Run from project root:
 """
 
 import json
-from pathlib import Path
-import pandas as pd
-import numpy as np
 import warnings
+from pathlib import Path
+
+import pandas as pd
 
 # Suppress sklearn feature name warnings when DoubleML uses numpy arrays with LightGBM
 warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 warnings.filterwarnings("ignore", category=UserWarning, module="lightgbm")
 
-from lightgbm import LGBMRegressor
 from doubleml import DoubleMLData, DoubleMLPLR
+from lightgbm import LGBMRegressor
 
 # --- Paths ---
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -118,7 +118,7 @@ def train_doubleml_model(df: pd.DataFrame, group_name: str) -> dict:
     
     try:
         dml_plr.fit()
-    except Exception as e:
+    except (ValueError, RuntimeError) as e:
         return {"group": group_name, "error": str(e)}
 
     # Extract results
