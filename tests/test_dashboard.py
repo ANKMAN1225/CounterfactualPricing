@@ -1,7 +1,7 @@
 """
 Unit Tests for Streamlit Dashboard Apps (Phases 9 & 10).
 
-Canonical UI: dashboardClaude/app.py
+Canonical UI: dashboard/app.py
 """
 
 import json
@@ -31,7 +31,7 @@ DASHBOARD_REQUIRED_REC_COLS = {
 }
 
 DASHBOARD_REQUIRED_FILES = [
-    Path("dashboardClaude") / "app.py",
+    Path("dashboard") / "app.py",
     Path("data") / "processed" / "phase5_doubleml" / "sku_elasticity_sample.csv",
     Path("data") / "processed" / "phase5_doubleml" / "category_elasticity.csv",
     Path("data") / "processed" / "phase5_doubleml" / "department_elasticity.csv",
@@ -42,8 +42,8 @@ DASHBOARD_REQUIRED_FILES = [
 
 
 def test_canonical_dashboard_app_exists(project_root_dir: Path):
-    app = project_root_dir / "dashboardClaude" / "app.py"
-    assert app.exists(), "Canonical dashboard is dashboardClaude/app.py"
+    app = project_root_dir / "dashboard" / "app.py"
+    assert app.exists(), "Canonical dashboard is dashboard/app.py"
 
 
 def test_dashboard_processed_data_files_exist(project_root_dir: Path):

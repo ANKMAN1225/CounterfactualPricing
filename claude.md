@@ -145,13 +145,13 @@ Phases 4–10 are implemented:
 - **Phase 6:** `causal_analysis/counterfactual_modeling.py`
 - **Phase 7:** `causal_analysis/price_optimization.py`
 - **Phase 8:** `causal_analysis/evaluation.py`
-- **Phase 9:** Canonical Streamlit app is `dashboardClaude/app.py`.
-- **Phase 10:** Docker (`Dockerfile`, `docker-compose.yml`), GitHub Actions (`.github/workflows/ci-cd.yml`), pytest (`tests/`), orchestrator (`data_processing/run_pipeline.py`). Cloud host (Streamlit Cloud / Render) is optional.
+- **Phase 9:** Canonical Streamlit app is `dashboard/app.py`.
+- **Phase 10:** GitHub Actions (`.github/workflows/ci-cd.yml`), pytest (`tests/`), orchestrator (`data_processing/run_pipeline.py`).
 
 Run the dashboard from project root:
 
 ```powershell
-streamlit run dashboardClaude/app.py
+streamlit run dashboard/app.py
 ```
 
 ## 6. Column Reference — `weekly_panel_features.csv`
@@ -212,7 +212,7 @@ python data_processing/feature_engineering.py
 python causal_analysis/instrument_validation.py
 
 # Canonical dashboard (Phase 9)
-streamlit run dashboardClaude/app.py
+streamlit run dashboard/app.py
 ```
 
 ---
@@ -255,7 +255,7 @@ src/counterfactual_pricing/
 ├── counterfactual/   # Demand curve simulation
 ├── optimization/     # CVXPY price optimizer
 ├── evaluation/       # Metrics & backtests
-└── dashboardClaude/   # Canonical Streamlit app
+└── dashboard/         # Canonical Streamlit app
 ```
 
 This migration can happen at Phase 4+ but is not required yet — the current flat `data_processing/` structure works for Phases 0–3.
@@ -286,10 +286,9 @@ cvxpy
 streamlit
 plotly
 
-# Phase 10: Quality & Deployment
+# Phase 10: Quality & CI
 pytest
 ruff  # or black
-docker  # system-level
 ```
 
 ---
@@ -323,4 +322,4 @@ docker  # system-level
 ---
 
 *Last updated: September 27, 2026*
-*Phases completed: 0–10 (local). Canonical dashboard: `dashboardClaude/app.py`. Cloud deploy optional.*
+*Phases completed: 0–10 (local). Canonical dashboard: `dashboard/app.py`.*

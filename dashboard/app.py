@@ -1,9 +1,9 @@
 """
-dashboardClaude/app.py
+dashboard/app.py
 Counterfactual Pricing Engine — Professional analytics dashboard.
 Design: Warm off-white, deep navy accent. McKinsey-grade internal tool.
 Layout: Global KPIs at top → Left-side tab navigation → Tab-specific controls in sidebar.
-Run: streamlit run dashboardClaude/app.py
+Run: streamlit run dashboard/app.py
 """
 from __future__ import annotations
 

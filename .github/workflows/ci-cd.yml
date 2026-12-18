@@ -38,16 +38,3 @@ jobs:
       - name: Run Pytest Test Suite & Coverage Report
         run: |
           pytest tests/ --cov --cov-report=term-missing
-
-  docker-build:
-    name: Docker Image Container Build Check
-    needs: lint-and-test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Code Repository
-        uses: actions/checkout@v3
-
-      - name: Build Docker Container Image
-        run: |
-          docker build -t counterfactual-pricing:test .

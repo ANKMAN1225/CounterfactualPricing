@@ -11,7 +11,7 @@ Causal pricing engine using Walmart M5 data. Uses Double ML to estimate price el
 
 ## Current Status
 
-**Phases 0–10 are COMPLETE locally.** Canonical dashboard: `dashboardClaude/app.py`. Cloud deploy is optional.
+**Phases 0–10 are COMPLETE locally.** Canonical dashboard: `dashboard/app.py`. Cloud deploy is optional.
 
 | Phase | Status | Key Output |
 |---|---|---|
@@ -24,8 +24,8 @@ Causal pricing engine using Walmart M5 data. Uses Double ML to estimate price el
 | 6 — Counterfactual Modeling | Done | `causal_analysis/counterfactual_modeling.py` |
 | 7 — Price Optimization | Done | `causal_analysis/price_optimization.py` |
 | 8 — Evaluation | Done | `causal_analysis/evaluation.py` |
-| 9 — Dashboard | Done | `dashboardClaude/app.py` (canonical). |
-| 10 — MLOps | Done (local) | Docker, GitHub Actions CI, pytest. Streamlit Cloud / Render deploy is optional. |
+| 9 — Dashboard | Done | `dashboard/app.py` (canonical). |
+| 10 — MLOps | Done (local) | GitHub Actions CI, pytest. |
 
 ## Critical Rules
 
@@ -48,8 +48,7 @@ Causal pricing engine using Walmart M5 data. Uses Double ML to estimate price el
 | `Guide/PHASE_2_AND_3_GUIDE.md` | Detailed Phase 2 & 3 documentation |
 | `data/processed/phase3_features/weekly_panel_features.csv` | **Main modeling table** for all future work |
 | `data_processing/preprocess_data.py` | Phase 2 script |
-| `dashboardClaude/app.py` | Canonical Streamlit dashboard |
-| `Dockerfile` | Container entrypoint: `streamlit run dashboardClaude/app.py` |
+| `dashboard/app.py` | Canonical Streamlit dashboard |
 
 ## Column Quick Reference (weekly_panel_features.csv)
 
