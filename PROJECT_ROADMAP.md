@@ -1,8 +1,7 @@
 # Project Roadmap: Counterfactual Pricing for E-Commerce
 
-**Status:** Planning complete — implementation not started  
-**Last updated:** May 18, 2026  
-**Mentor workflow:** One phase at a time; wait for explicit approval before moving forward
+**Status:** Phases 0–10 implemented locally. Canonical dashboard: `dashboardClaude/app.py`.  
+**Last updated:** September 27, 2026  
 
 ---
 
@@ -10,15 +9,13 @@
 
 | Asset | Status |
 |---|---|
-| `Counterfactual_Pricing_Project_Explanation.docx` | Present — beginner-friendly overview |
-| `Professional_Counterfactual_Pricing_Project.docx` | Present — production/MLOps version |
-| `data/raw/calendar.csv` | Present (1,969 days, 2011–2016) |
-| `data/raw/sales_train_validation.csv` | Present (~30,490 SKU-store series, wide daily format) |
-| `data/raw/sell_prices.csv` | Present (~6.8M weekly price records) |
-| Python virtual env (`.venv`) | Present with pandas, kaggle, pytest |
-| Source code (`src/`) | **Not present yet** (venv references it, but folder is missing) |
-
-**Note:** You have the core M5 files needed to start, but not the full competition bundle (e.g. `sales_train_evaluation.csv`, item metadata). That is fine for learning — we can begin with what you have.
+| Walmart M5 raw files | Present in `data/raw/` (read-only) |
+| Phases 1–8 pipeline | Present in `data_processing/` and `causal_analysis/` |
+| Canonical dashboard | `dashboardClaude/app.py` |
+| Docker + compose | Present; CMD runs dashboardClaude |
+| GitHub Actions CI | `.github/workflows/ci-cd.yml` |
+| Tests | `tests/` (pytest) |
+| Cloud deploy | Optional — Streamlit Cloud / Render; see `Guide/PHASE_10_MLOPS_GUIDE.md` |
 
 ---
 

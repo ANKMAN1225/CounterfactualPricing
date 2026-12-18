@@ -30,9 +30,10 @@ PRICE_SCENARIOS = [-0.20, -0.15, -0.10, -0.05, 0.0, 0.05, 0.10, 0.15, 0.20]
 
 def load_and_filter_data() -> tuple[pd.DataFrame, pd.DataFrame]:
     """
-    Loads the panel data and elasticity estimates.
+    Loads the panel data (in chunks) and elasticity estimates.
     Filters elasticity estimates to only those that are statistically significant
     and follow the law of demand (elasticity < 0).
+    Only the latest week per SKU is retained to keep the output size manageable.
     """
     print(f"Loading {INPUT_ELASTICITY}...")
     elasticity_df = pd.read_csv(INPUT_ELASTICITY)
@@ -48,22 +49,37 @@ def load_and_filter_data() -> tuple[pd.DataFrame, pd.DataFrame]:
     if len(valid_elasticities) == 0:
         raise ValueError("No valid SKUs found to build counterfactuals.")
         
-    print(f"Loading {INPUT_PANEL}...")
-    panel = pd.read_csv(INPUT_PANEL)
+    print(f"Loading {INPUT_PANEL} in chunks...")
+    valid_groups = set(valid_elasticities["group"].unique())
+    chunks = []
     
-    # Create product_store_id for joining
-    panel["product_store_id"] = panel["item_id"] + "_" + panel["store_id"]
+    # Read in chunks to avoid blowing up memory with 8.35M rows
+    for chunk in pd.read_csv(INPUT_PANEL, chunksize=200_000):
+        chunk["product_store_id"] = chunk["item_id"] + "_" + chunk["store_id"]
+        
+        # Filter panel to only the valid SKUs
+        filtered_chunk = chunk[chunk["product_store_id"].isin(valid_groups)].copy()
+        if filtered_chunk.empty:
+            continue
+            
+        # Coerce numerics
+        filtered_chunk["sell_price"] = pd.to_numeric(filtered_chunk["sell_price"], errors="coerce")
+        filtered_chunk["weekly_sales"] = pd.to_numeric(filtered_chunk["weekly_sales"], errors="coerce")
+        
+        # Drop rows without price/sales
+        filtered_chunk = filtered_chunk.dropna(subset=["sell_price", "weekly_sales"])
+        
+        if not filtered_chunk.empty:
+            chunks.append(filtered_chunk)
+            
+    if not chunks:
+        raise ValueError("No valid historical data found for these SKUs.")
+        
+    filtered_panel = pd.concat(chunks, ignore_index=True)
     
-    # Filter panel to only the valid SKUs
-    valid_groups = valid_elasticities["group"].unique()
-    filtered_panel = panel[panel["product_store_id"].isin(valid_groups)].copy()
-    
-    # Coerce numerics
-    filtered_panel["sell_price"] = pd.to_numeric(filtered_panel["sell_price"], errors="coerce")
-    filtered_panel["weekly_sales"] = pd.to_numeric(filtered_panel["weekly_sales"], errors="coerce")
-    
-    # Drop rows without price/sales
-    filtered_panel = filtered_panel.dropna(subset=["sell_price", "weekly_sales"]).copy()
+    print("Filtering to keep only the latest week per SKU to optimize memory and disk space...")
+    idx = filtered_panel.groupby("product_store_id")["wm_yr_wk"].idxmax()
+    filtered_panel = filtered_panel.loc[idx].copy()
     
     # Join the elasticity coefficient
     merged_panel = filtered_panel.merge(

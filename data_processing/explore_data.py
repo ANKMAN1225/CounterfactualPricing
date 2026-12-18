@@ -43,11 +43,11 @@ def load_calendar() -> pd.DataFrame:
 
 
 def load_sales_metadata() -> pd.DataFrame:
-    return pd.read_csv(RAW_DIR / "sales_train_validation.csv", usecols=list(SALES_ID_COLUMNS))
+    return pd.read_csv(RAW_DIR / "sales_train_evaluation.csv", usecols=list(SALES_ID_COLUMNS))
 
 
 def iter_sales_chunks():
-    return pd.read_csv(RAW_DIR / "sales_train_validation.csv", chunksize=SALES_CHUNK_ROWS)
+    return pd.read_csv(RAW_DIR / "sales_train_evaluation.csv", chunksize=SALES_CHUNK_ROWS)
 
 
 def summarize_calendar(calendar: pd.DataFrame) -> dict:

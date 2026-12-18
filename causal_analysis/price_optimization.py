@@ -114,9 +114,11 @@ def optimize_price(
     elasticity: float,
     max_price_change_pct: float = MAX_PRICE_CHANGE_PCT,
     assumed_margin: float = ASSUMED_MARGIN,
+    objective: str = "profit",
 ) -> dict:
     """
-    Solve: max (p - cost) * (q0 + beta * (p - p0))
+    Solve: max (p - cost) * (q0 + beta * (p - p0))  [profit]
+       or: max p * (q0 + beta * (p - p0))           [revenue]
     s.t. price bounds and minimum margin price.
     """
     p0 = current_price
@@ -134,6 +136,7 @@ def optimize_price(
         + cost * beta * p0
     )
     demand = q0 + beta * (p - p0)
+    revenue = p * demand
 
     price_lower = p0 * (1.0 - max_price_change_pct)
     price_upper = p0 * (1.0 + max_price_change_pct)
@@ -145,7 +148,8 @@ def optimize_price(
         demand >= 0,
     ]
 
-    problem = cp.Problem(cp.Maximize(profit), constraints)
+    target = revenue if str(objective).lower().startswith("revenue") else profit
+    problem = cp.Problem(cp.Maximize(target), constraints)
     problem.solve(solver=cp.OSQP)
 
     status = problem.status

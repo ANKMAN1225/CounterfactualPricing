@@ -136,51 +136,23 @@ Counterfactual Pricing/
 
 ---
 
-## 5. What Remains To Be Done
+## 5. Later Phases (Complete)
 
-### ❌ Phase 4 — Instrument Validation (Causal Assumptions)
-- Test overlap assumption (price variation exists at all levels)
-- Test instrument strength (price changes are not trivially small)
-- Check for weak instruments
-- Verify confounders are adequately controlled
-- **Input:** `data/processed/weekly_panel_features.csv`
+Phases 4–10 are implemented:
 
-### ❌ Phase 5 — Double ML Training
-- Estimate category-level and/or SKU-level price elasticity using `doubleml`
-- Use LightGBM or scikit-learn as nuisance learners
-- Cross-fitting for robustness
-- **Expected output:** Elasticity coefficients per category/SKU
-- **Key libraries:** `doubleml`, `lightgbm`, `scikit-learn`
+- **Phase 4:** `causal_analysis/instrument_validation.py`
+- **Phase 5:** `causal_analysis/double_ml_training.py`
+- **Phase 6:** `causal_analysis/counterfactual_modeling.py`
+- **Phase 7:** `causal_analysis/price_optimization.py`
+- **Phase 8:** `causal_analysis/evaluation.py`
+- **Phase 9:** Canonical Streamlit app is `dashboardClaude/app.py`.
+- **Phase 10:** Docker (`Dockerfile`, `docker-compose.yml`), GitHub Actions (`.github/workflows/ci-cd.yml`), pytest (`tests/`), orchestrator (`data_processing/run_pipeline.py`). Cloud host (Streamlit Cloud / Render) is optional.
 
-### ❌ Phase 6 — Counterfactual Modeling
-- Build demand curves: "predicted sales if price = X"
-- Simulate counterfactual scenarios at various price points
-- **Depends on:** Phase 5 elasticity estimates
+Run the dashboard from project root:
 
-### ❌ Phase 7 — Price Optimization
-- CVXPY solver with margin and price-change constraints
-- Turn elasticity into actionable recommended prices
-- **Key library:** `cvxpy`
-
-### ❌ Phase 8 — Evaluation
-- Backtesting on hold-out weeks
-- Elasticity sanity checks (most should be negative, -0.5 to -2.0 range)
-- Simulated revenue/profit lift vs historical prices
-- Constraint satisfaction checks
-
-### ❌ Phase 9 — Dashboard
-- Streamlit UI for interactive recommendations
-- Product/category/store selection
-- Demand curve visualization
-- Constraint inputs (min margin, max price change %)
-- **Key library:** `streamlit`, `plotly`
-
-### ❌ Phase 10 — MLOps & Deployment
-- Docker containerization
-- GitHub Actions CI/CD
-- Cloud deployment (Streamlit Cloud / Render / Railway)
-
----
+```powershell
+streamlit run dashboardClaude/app.py
+```
 
 ## 6. Column Reference — `weekly_panel_features.csv`
 
@@ -236,8 +208,11 @@ python data_processing/preprocess_data.py
 # Phase 3 — Feature engineering (already done, takes several minutes)
 python data_processing/feature_engineering.py
 
-# Phase 4 — Instrument validation (ready to run)
+# Phase 4 — Instrument validation
 python causal_analysis/instrument_validation.py
+
+# Canonical dashboard (Phase 9)
+streamlit run dashboardClaude/app.py
 ```
 
 ---
@@ -280,7 +255,7 @@ src/counterfactual_pricing/
 ├── counterfactual/   # Demand curve simulation
 ├── optimization/     # CVXPY price optimizer
 ├── evaluation/       # Metrics & backtests
-└── dashboard/        # Streamlit app
+└── dashboardClaude/   # Canonical Streamlit app
 ```
 
 This migration can happen at Phase 4+ but is not required yet — the current flat `data_processing/` structure works for Phases 0–3.
@@ -347,6 +322,5 @@ docker  # system-level
 
 ---
 
-*Last updated: May 24, 2026*
-*Phases completed: 0, 1, 2, 3*
-*Next phase: 4 (Instrument Validation)*
+*Last updated: September 27, 2026*
+*Phases completed: 0–10 (local). Canonical dashboard: `dashboardClaude/app.py`. Cloud deploy optional.*

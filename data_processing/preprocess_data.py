@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed" / "phase2_preprocessing"
 
-SALES_FILE = "sales_train_validation.csv"
+SALES_FILE = "sales_train_evaluation.csv"
 CALENDAR_FILE = "calendar.csv"
 PRICES_FILE = "sell_prices.csv"
 

@@ -102,8 +102,8 @@ def train_doubleml_model(df: pd.DataFrame, group_name: str) -> dict:
 
     # Define the nuisance models (LightGBM regressors)
     # LightGBM handles non-linearities and interactions well.
-    ml_l = LGBMRegressor(n_estimators=100, random_state=42, n_jobs=1, verbose=-1)
-    ml_m = LGBMRegressor(n_estimators=100, random_state=42, n_jobs=1, verbose=-1)
+    ml_l = LGBMRegressor(n_estimators=100, random_state=42, n_jobs=1, verbose=-1, device_type="gpu")
+    ml_m = LGBMRegressor(n_estimators=100, random_state=42, n_jobs=1, verbose=-1, device_type="gpu")
 
     # Setup the DoubleML data object
     obj_dml_data = DoubleMLData(
@@ -181,25 +181,24 @@ def main():
     dept_df.to_csv(OUTPUT_DEPT_CSV, index=False)
     report["department_results"] = dept_results
     
-    # 3. Sample SKU-Level Elasticity
-    print("\n--- Estimating SKU-Level Elasticities (Sample of 50) ---")
-    sku_results = []
-    
+    # 3. SKU-Level Elasticity (All SKUs)
     # Create unique identifier for product-store
     panel["product_store_id"] = panel["item_id"] + "_" + panel["store_id"]
     unique_skus = panel["product_store_id"].unique()
     
-    # Randomly sample 50 SKUs (set seed for reproducibility)
-    np.random.seed(42)
-    sample_skus = np.random.choice(unique_skus, size=min(50, len(unique_skus)), replace=False)
+    print(f"\n--- Estimating SKU-Level Elasticities (All {len(unique_skus)} SKUs) ---")
+    sku_results = []
     
-    for i, sku in enumerate(sample_skus, 1):
-        print(f"Training DoubleML for SKU {i}/{len(sample_skus)}: {sku}...")
+    for i, sku in enumerate(unique_skus, 1):
+        # Print progress every 100 SKUs to avoid terminal flooding
+        if i % 100 == 0 or i == 1:
+            print(f"Training DoubleML for SKU {i}/{len(unique_skus)}: {sku}...")
         df_sku = panel[panel["product_store_id"] == sku]
         res = train_doubleml_model(df_sku, str(sku))
         sku_results.append(res)
         
     sku_df = pd.DataFrame(sku_results)
+    # Keeping the original filename so it doesn't break downstream phases
     sku_df.to_csv(OUTPUT_SKU_CSV, index=False)
     report["sku_sample_results"] = sku_results
     

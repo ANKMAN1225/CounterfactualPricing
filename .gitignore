@@ -3,3 +3,14 @@
 data/raw/
 data/processed/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+
+# Local notes and scratch files
+interviewprep.txt
+*.docx
+under.ipynb
+difficulties_found.md
